@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Get 9💫 to Zen™</title>
+<meta name="robots" content="noindex">
+
+<!-- Single QR-code / print-material entry point: unlike link/index.html
+     (which carries a challenge or invite code and tries a custom-scheme
+     deep link first), this page has no code to pass along, so its only
+     job is picking the right store. Kept as its own page rather than a
+     mode of link/index.html so a plain "download the app" QR code (box
+     art, business cards, a trailer's end card) never shows challenge/
+     invite copy if someone scans it without a code in the URL. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="9💫 to Zen™">
+<meta property="og:description" content="A free, 3-minute mindful number puzzle. Available on iOS and Android.">
+<meta property="og:image" content="https://alchemical-solutions.com/9-to-Zen/assets/og-image.jpg">
+<meta property="og:image:width" content="1376">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="9 to Zen — The Mindful Number Puzzle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="9💫 to Zen™">
+<meta name="twitter:description" content="A free, 3-minute mindful number puzzle. Available on iOS and Android.">
+<meta name="twitter:image" content="https://alchemical-solutions.com/9-to-Zen/assets/og-image.jpg">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0e0c;
+    --card: #14231a;
+    --border: #2a4536;
+    --gold: #eac784;
+    --gold-strong: #d4af37;
+    --text: #f2efe9;
+    --muted: #9db3a4;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: radial-gradient(circle at 50% -10%, #1c3324 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .brand {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin: 0 0 4px;
+  }
+  .sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 24px;
+    line-height: 1.5;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    margin-bottom: 12px;
+    border: 1px solid transparent;
+    transition: transform 0.1s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--gold-strong);
+    color: #101f16;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .status {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <p class="brand">9💫 to Zen™</p>
+    <p class="sub">A free, 3-minute mindful number puzzle.</p>
+
+    <a class="btn btn-primary" id="storeBtn" href="https://play.google.com/store/apps/details?id=com.alchemicalsolutions.ninetozen">Get the App</a>
+    <a class="btn btn-secondary" id="otherStoreBtn" href="#" style="display:none"></a>
+
+    <p class="status" id="status"></p>
+  </div>
+
+<script>
+(function () {
+  var storeBtn = document.getElementById('storeBtn');
+  var otherStoreBtn = document.getElementById('otherStoreBtn');
+  var status = document.getElementById('status');
+
+  var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.alchemicalsolutions.ninetozen';
+
+  // PLACEHOLDER - the App Store listing is still in review, so there is no
+  // numeric app ID yet. This search link resolves once the listing goes
+  // live, but won't land the visitor on OUR page in the meantime. Swap for
+  // https://apps.apple.com/app/id<NUMERIC_ID> the moment it's approved -
+  // same TODO as link/index.html's APP_STORE_URL, which needs the same swap.
+  var APP_STORE_URL = 'https://apps.apple.com/search?term=9%20to%20Zen%20Alchemical%20Solutions';
+
+  var ua = navigator.userAgent || navigator.vendor || window.opera || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  // iPadOS 13+ reports as "Macintosh" in the UA string but is touch-capable,
+  // which a real Mac never is - catches iPads the regex above would miss.
+  var isIPadOS = /Macintosh/.test(ua) && 'ontouchend' in document;
+  var isAndroid = /Android/i.test(ua);
+
+  if (isIOS || isIPadOS) {
+    storeBtn.href = APP_STORE_URL;
+    storeBtn.textContent = 'Get it on the App Store';
+    status.textContent = 'Redirecting to the App Store…';
+    window.location.replace(APP_STORE_URL);
+  } else if (isAndroid) {
+    storeBtn.href = PLAY_STORE_URL;
+    storeBtn.textContent = 'Get it on Google Play';
+    status.textContent = 'Redirecting to Google Play…';
+    window.location.replace(PLAY_STORE_URL);
+  } else {
+    // Desktop or unrecognized UA: don't guess, show both.
+    storeBtn.href = PLAY_STORE_URL;
+    storeBtn.textContent = 'Get it on Google Play';
+    otherStoreBtn.href = APP_STORE_URL;
+    otherStoreBtn.textContent = 'Get it on the App Store';
+    otherStoreBtn.style.display = 'block';
+  }
+})();
+</script>
+</body>
+</html>

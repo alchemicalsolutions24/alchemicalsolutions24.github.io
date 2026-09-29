@@ -181,12 +181,11 @@
   var isIOS = /iPad|iPhone|iPod/.test(ua);
   var isAndroid = /Android/.test(ua);
 
-  // TODO: replace with your real App Store / Play Store listing URLs once
-  // published (e.g. https://apps.apple.com/app/id<NUMERIC_ID> and
-  // https://play.google.com/store/apps/details?id=com.alchemicalsolutions.ninetozen).
-  // These search links work today without needing that ID yet.
+  // Play Store is live. App Store is still in review with no numeric app ID
+  // yet - TODO: swap to https://apps.apple.com/app/id<NUMERIC_ID> the
+  // moment it's approved (same placeholder used in get/index.html).
   var APP_STORE_URL = 'https://apps.apple.com/search?term=9%20to%20Zen%20Alchemical%20Solutions';
-  var PLAY_STORE_URL = 'https://play.google.com/store/search?q=9%20to%20Zen%20Alchemical%20Solutions&c=apps';
+  var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.alchemicalsolutions.ninetozen';
   storeBtn.href = isAndroid ? PLAY_STORE_URL : APP_STORE_URL;
   storeBtn.textContent = isAndroid ? 'Get it on Google Play' : 'Get it on the App Store';
 
