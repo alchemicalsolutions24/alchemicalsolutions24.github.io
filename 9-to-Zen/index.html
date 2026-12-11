@@ -833,6 +833,18 @@ height:52px;
 
 
 
+/* Official store badges, equal visible height.
+   Google's PNG (646x250) has clear space baked in around the
+   visible badge (564x168 at offset 41,41); the badge link crops it off so
+   both stores' badges are measured on what you actually see, then both get
+   the same height. Widths differ slightly because the badges' shapes do -
+   neither brand allows stretching them. */
+.store-badge{ --badge-h:44px; display:inline-block; height:var(--badge-h); overflow:hidden; line-height:0; border-radius:calc(var(--badge-h) * .2); }
+.store-badge img.badge-apple{ height:var(--badge-h); width:auto; }
+.store-badge img.badge-google{ height:calc(var(--badge-h) * 250 / 168); width:auto; margin:calc(var(--badge-h) * -41 / 168); }
+@media(max-width:768px){
+    .store-badge{ --badge-h:40px; }
+}
 </style>
 
 
@@ -895,11 +907,13 @@ Find your balance, cultivate focus, and embrace calm wherever life takes you.
 
 
 
-<a href="#"
+<a href="https://apps.apple.com/app/id6794062932"
 
 class="store-badge"
 
 target="_blank"
+
+rel="noopener"
 
 aria-label="Download on the Apple App Store">
 
@@ -907,7 +921,9 @@ aria-label="Download on the Apple App Store">
 
 <img
 
-src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/1280px-Download_on_the_App_Store_Badge.svg.png"
+class="badge-apple"
+
+src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us"
 
 alt="Download on the App Store">
 
@@ -917,11 +933,13 @@ alt="Download on the App Store">
 
 
 
-<a href="#"
+<a href="https://play.google.com/store/apps/details?id=com.alchemicalsolutions.ninetozen"
 
 class="store-badge"
 
 target="_blank"
+
+rel="noopener"
 
 aria-label="Get it on Google Play">
 
@@ -929,7 +947,9 @@ aria-label="Get it on Google Play">
 
 <img
 
-src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/1280px-Google_Play_Store_badge_EN.svg.png"
+class="badge-google"
+
+src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
 
 alt="Get it on Google Play">
 

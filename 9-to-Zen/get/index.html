@@ -100,6 +100,31 @@
     color: var(--muted);
     margin-top: 16px;
   }
+  /* Official store badges, equal visible height.
+     Google's PNG (646x250) has clear space baked in around the
+     visible badge (564x168 at offset 41,41); the badge link crops it off so
+     both stores' badges are measured on what you actually see, then both get
+     the same height. Widths differ slightly because the badges' shapes do -
+     neither brand allows stretching them. */
+  .badges {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    --badge-h: 50px;
+    display: inline-block;
+    height: var(--badge-h);
+    overflow: hidden;
+    line-height: 0;
+    border-radius: calc(var(--badge-h) * 0.2);
+    transition: transform 0.1s ease;
+  }
+  .badge:active { transform: scale(0.97); }
+  .badge-apple { height: var(--badge-h); width: auto; }
+  .badge-google { height: calc(var(--badge-h) * 250 / 168); width: auto; margin: calc(var(--badge-h) * -41 / 168); }
 </style>
 </head>
 <body>
@@ -107,26 +132,29 @@
     <p class="brand">9💫 to Zen™</p>
     <p class="sub">A free, 3-minute mindful number puzzle.</p>
 
-    <a class="btn btn-primary" id="storeBtn" href="https://play.google.com/store/apps/details?id=com.alchemicalsolutions.ninetozen">Get the App</a>
-    <a class="btn btn-secondary" id="otherStoreBtn" href="#" style="display:none"></a>
+    <div class="badges">
+      <a class="badge" id="appleBadge" href="https://apps.apple.com/app/id6794062932"><img class="badge-apple" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store"></a>
+      <a class="badge" id="googleBadge" href="https://play.google.com/store/apps/details?id=com.alchemicalsolutions.ninetozen"><img class="badge-google" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
+    </div>
 
     <p class="status" id="status"></p>
   </div>
 
 <script>
 (function () {
-  var storeBtn = document.getElementById('storeBtn');
-  var otherStoreBtn = document.getElementById('otherStoreBtn');
+  var appleBadge = document.getElementById('appleBadge');
+  var googleBadge = document.getElementById('googleBadge');
   var status = document.getElementById('status');
 
   var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.alchemicalsolutions.ninetozen';
 
-  // PLACEHOLDER - the App Store listing is still in review, so there is no
-  // numeric app ID yet. This search link resolves once the listing goes
-  // live, but won't land the visitor on OUR page in the meantime. Swap for
-  // https://apps.apple.com/app/id<NUMERIC_ID> the moment it's approved -
-  // same TODO as link/index.html's APP_STORE_URL, which needs the same swap.
-  var APP_STORE_URL = 'https://apps.apple.com/search?term=9%20to%20Zen%20Alchemical%20Solutions';
+  // Region-neutral store links: no /us/ (or other country code) in the
+  // Apple URL, so Apple sends each visitor to their own country's storefront
+  // (from their Apple ID on iPhone/iPad, or browser locale on desktop). The
+  // Play URL carries no gl= param, so Play does the same from the Google
+  // account. Never hard-code a country here - it would show "not available
+  // in your country/region" to everyone outside it.
+  var APP_STORE_URL = 'https://apps.apple.com/app/id6794062932';
 
   var ua = navigator.userAgent || navigator.vendor || window.opera || '';
   var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
@@ -135,24 +163,20 @@
   var isIPadOS = /Macintosh/.test(ua) && 'ontouchend' in document;
   var isAndroid = /Android/i.test(ua);
 
+  // Links stay region-neutral (see above); only the badge shown changes.
+  appleBadge.href = APP_STORE_URL;
+  googleBadge.href = PLAY_STORE_URL;
+
   if (isIOS || isIPadOS) {
-    storeBtn.href = APP_STORE_URL;
-    storeBtn.textContent = 'Get it on the App Store';
+    googleBadge.style.display = 'none';
     status.textContent = 'Redirecting to the App Store…';
     window.location.replace(APP_STORE_URL);
   } else if (isAndroid) {
-    storeBtn.href = PLAY_STORE_URL;
-    storeBtn.textContent = 'Get it on Google Play';
+    appleBadge.style.display = 'none';
     status.textContent = 'Redirecting to Google Play…';
     window.location.replace(PLAY_STORE_URL);
-  } else {
-    // Desktop or unrecognized UA: don't guess, show both.
-    storeBtn.href = PLAY_STORE_URL;
-    storeBtn.textContent = 'Get it on Google Play';
-    otherStoreBtn.href = APP_STORE_URL;
-    otherStoreBtn.textContent = 'Get it on the App Store';
-    otherStoreBtn.style.display = 'block';
   }
+  // Desktop or unrecognized UA: don't guess, both badges stay visible.
 })();
 </script>
 </body>

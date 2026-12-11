@@ -126,6 +126,31 @@
     color: var(--muted);
     margin-top: 16px;
   }
+  /* Official store badges, equal visible height.
+     Google's PNG (646x250) has clear space baked in around the
+     visible badge (564x168 at offset 41,41); the badge link crops it off so
+     both stores' badges are measured on what you actually see, then both get
+     the same height. Widths differ slightly because the badges' shapes do -
+     neither brand allows stretching them. */
+  .badges {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    --badge-h: 50px;
+    display: inline-block;
+    height: var(--badge-h);
+    overflow: hidden;
+    line-height: 0;
+    border-radius: calc(var(--badge-h) * 0.2);
+    transition: transform 0.1s ease;
+  }
+  .badge:active { transform: scale(0.97); }
+  .badge-apple { height: var(--badge-h); width: auto; }
+  .badge-google { height: calc(var(--badge-h) * 250 / 168); width: auto; margin: calc(var(--badge-h) * -41 / 168); }
 </style>
 </head>
 <body>
@@ -134,7 +159,10 @@
     <p class="headline" id="headline">Loading…</p>
     <p class="sub" id="subtext"></p>
 
-    <a class="btn btn-primary" id="storeBtn" href="#">Get the App</a>
+    <div class="badges">
+      <a class="badge" id="appleBadge" href="https://apps.apple.com/app/id6794062932"><img class="badge-apple" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store"></a>
+      <a class="badge" id="googleBadge" href="https://play.google.com/store/apps/details?id=com.alchemicalsolutions.ninetozen"><img class="badge-google" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
+    </div>
     <a class="btn btn-secondary" id="openAppBtn" href="#">Already have the app? Open it</a>
 
     <div class="code-box" id="codeBox" style="display:none">
@@ -152,7 +180,6 @@
 
   var headline = document.getElementById('headline');
   var subtext = document.getElementById('subtext');
-  var storeBtn = document.getElementById('storeBtn');
   var openAppBtn = document.getElementById('openAppBtn');
   var codeBox = document.getElementById('codeBox');
   var codeValue = document.getElementById('codeValue');
@@ -181,13 +208,21 @@
   var isIOS = /iPad|iPhone|iPod/.test(ua);
   var isAndroid = /Android/.test(ua);
 
-  // Play Store is live. App Store is still in review with no numeric app ID
-  // yet - TODO: swap to https://apps.apple.com/app/id<NUMERIC_ID> the
-  // moment it's approved (same placeholder used in get/index.html).
-  var APP_STORE_URL = 'https://apps.apple.com/search?term=9%20to%20Zen%20Alchemical%20Solutions';
+  // Region-neutral store links: no /us/ (or other country code) in the
+  // Apple URL, so Apple sends each visitor to their own country's storefront
+  // (from their Apple ID on iPhone/iPad, or browser locale on desktop). The
+  // Play URL carries no gl= param, so Play does the same from the Google
+  // account. Never hard-code a country here - it would show "not available
+  // in your country/region" to everyone outside it.
+  var APP_STORE_URL = 'https://apps.apple.com/app/id6794062932';
   var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.alchemicalsolutions.ninetozen';
-  storeBtn.href = isAndroid ? PLAY_STORE_URL : APP_STORE_URL;
-  storeBtn.textContent = isAndroid ? 'Get it on Google Play' : 'Get it on the App Store';
+  var appleBadge = document.getElementById('appleBadge');
+  var googleBadge = document.getElementById('googleBadge');
+  appleBadge.href = APP_STORE_URL;
+  googleBadge.href = PLAY_STORE_URL;
+  // Phones see only their own store's badge; desktop sees both.
+  if (isIOS) googleBadge.style.display = 'none';
+  if (isAndroid) appleBadge.style.display = 'none';
 
   var deepLink = 'ninetozen://' + type + '?code=' + encodeURIComponent(code);
   openAppBtn.href = deepLink;
